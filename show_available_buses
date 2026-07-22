@@ -1,0 +1,31 @@
+from datetime import datetime
+
+def book_ticket(bus_id, passenger_name, phone_number):
+    cursor.execute("SELECT available_seats FROM buses WHERE bus_id = %s", (bus_id,))
+    result = cursor.fetchone()
+
+    if result is None:
+        print("No bus found with that ID.")
+        return
+
+    available_seats = result[0]
+
+    if available_seats <= 0:
+        print("Sorry, this bus is fully booked.")
+        return
+
+    booking_time = datetime.now()
+    cursor.execute(
+        "INSERT INTO bookings (bus_id, passenger_name, phone_number, booking_time) VALUES (%s, %s, %s, %s)",
+        (bus_id, passenger_name, phone_number, booking_time)
+    )
+
+    cursor.execute(
+        "UPDATE buses SET available_seats = available_seats - 1 WHERE bus_id = %s",
+        (bus_id,)
+    )
+
+    db.commit()
+    print(f"Ticket booked for {passenger_name} on bus {bus_id}!")
+
+    book_ticket(1, "Aswathy", "9876543210")
